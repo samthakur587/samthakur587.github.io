@@ -9,6 +9,7 @@ const heroLinks = [
   { label: "About", href: "#about" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "Web Design", href: "#web-design" },
   { label: "Papers", href: "#papers" },
   { label: "Medium Blog", href: "#writing" },
   { label: "Open Source", href: "#open-source" },

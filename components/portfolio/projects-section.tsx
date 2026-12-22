@@ -9,17 +9,13 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
+  Globe,
+  Sparkles,
   Star,
 } from "lucide-react";
 import { useState } from "react";
 
-const categories = [
-  "All",
-  "GPU & Compilers",
-  "LLM & Agents",
-  "Computer Vision",
-  "Research & Core",
-] as const;
+const categories = ["All", "GPU & Compilers", "LLM & Vision"] as const;
 
 type Category = (typeof categories)[number];
 
@@ -52,21 +48,21 @@ export function ProjectsSection() {
       id="projects"
       className="relative scroll-mt-20 overflow-hidden py-24 sm:py-28"
     >
-      {/* Signature angled spruce backdrop band from mitchellsparrow.com */}
+      {/* Signature angled spruce backdrop band */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute left-0 top-[24%] -z-10 h-[440px] w-full -skew-y-6 bg-spruce/[0.07]"
+        className="pointer-events-none absolute left-0 top-[20%] -z-10 h-[440px] w-full -skew-y-6 bg-spruce/[0.07]"
       />
 
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Projects"
-          title="Selected builds from"
-          highlight="GitHub & Systems"
-          subtitle="Inference engines, custom PyTorch GPU backends, shader compilers, distributed LLM training, and computer vision pipelines."
+          title="Flagship systems &"
+          highlight="engineering builds"
+          subtitle="Only the high-impact work — mobile LLM inference engines, custom PyTorch RISC-V GPU backends, shader compilers, distributed training, and interactive web design."
         />
 
-        {/* Featured Spotlight Carousel (inspired by mitchellsparrow.com Project 1 of N) */}
+        {/* Featured Spotlight Carousel */}
         <div className="mb-14 rounded-3xl border border-spruce/20 bg-white p-6 shadow-lg shadow-spruce/[0.06] sm:p-8 md:p-10">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-5">
             <div className="flex items-center gap-3">
@@ -227,12 +223,12 @@ export function ProjectsSection() {
             className="inline-flex items-center gap-1.5 font-mono text-xs font-medium text-spruce transition hover:underline"
           >
             <GitHubIcon className="h-4 w-4" />
-            <span>Browse all 89 GitHub repos</span>
+            <span>Explore more on GitHub</span>
             <ArrowUpRight className="h-3.5 w-3.5" />
           </a>
         </div>
 
-        {/* Complete Project Grid */}
+        {/* Curated Systems & AI Project Grid */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project, idx) => (
             <motion.article
@@ -241,7 +237,7 @@ export function ProjectsSection() {
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.1 }}
-              transition={{ duration: 0.35, delay: Math.min(idx * 0.04, 0.25) }}
+              transition={{ duration: 0.35, delay: Math.min(idx * 0.05, 0.25) }}
               className="group flex flex-col rounded-2xl border border-line bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-spruce/35 hover:shadow-lg hover:shadow-spruce/10"
             >
               <div className="flex items-start justify-between gap-2">
@@ -324,6 +320,140 @@ export function ProjectsSection() {
               </div>
             </motion.article>
           ))}
+        </div>
+
+        {/* Dedicated Web Design Showcase */}
+        <div id="web-design" className="mt-20 scroll-mt-24">
+          <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <p className="inline-flex items-center gap-1.5 font-mono text-xs font-medium uppercase tracking-[0.3em] text-spruce">
+                <Sparkles className="h-3.5 w-3.5 text-sage" />
+                <span>Web Design</span>
+              </p>
+              <h3 className="mt-2 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+                Websites & interactive experiences{" "}
+                <span className="underline decoration-spruce/45 decoration-[3px] underline-offset-4">
+                  I&apos;ve designed
+                </span>
+              </h3>
+            </div>
+            <p className="max-w-md text-sm text-muted">
+              From real-time Three.js 3D product storefronts to clean motion-driven portfolios.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-2">
+            {profile.webDesigns.map((site, idx) => (
+              <motion.article
+                key={site.name}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+                className="group flex flex-col overflow-hidden rounded-3xl border border-spruce/20 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:border-spruce/45 hover:shadow-xl hover:shadow-spruce/12"
+              >
+                {/* Browser-framed actual webpage thumbnail */}
+                <a
+                  href={site.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`Open ${site.name} live website`}
+                  className="block border-b border-line bg-background/80"
+                >
+                  <div className="flex items-center justify-between gap-3 border-b border-line/80 bg-white/90 px-4 py-2.5">
+                    <div className="flex items-center gap-1.5" aria-hidden="true">
+                      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                      <span className="h-2.5 w-2.5 rounded-full bg-line" />
+                    </div>
+                    <span className="truncate rounded-full border border-line bg-background px-3 py-0.5 font-mono text-[11px] text-faint">
+                      {site.domainLabel}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-faint transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-spruce" />
+                  </div>
+
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-background">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={site.thumbnail}
+                      alt={`${site.name} webpage preview`}
+                      className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+                    />
+                    <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-foreground/20 via-transparent to-transparent opacity-0 transition duration-300 group-hover:opacity-100" />
+                    <span className="pointer-events-none absolute bottom-3 right-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 font-mono text-[11px] font-medium text-spruce opacity-0 shadow-md backdrop-blur-sm transition duration-300 group-hover:opacity-100">
+                      <span>Open Live Site</span>
+                      <ArrowUpRight className="h-3 w-3" />
+                    </span>
+                  </div>
+                </a>
+
+                <div className="flex flex-1 flex-col p-6 sm:p-7">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="inline-flex items-center gap-1.5 rounded-full bg-wash px-3 py-1 font-mono text-[11px] font-medium text-spruce">
+                      <Globe className="h-3 w-3" />
+                      {site.accent}
+                    </span>
+                    <span className="font-mono text-xs text-faint">{site.year}</span>
+                  </div>
+
+                  <h4 className="mt-4 text-xl font-semibold text-foreground transition group-hover:text-spruce sm:text-2xl">
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5"
+                    >
+                      <span>{site.name}</span>
+                      <ArrowUpRight className="h-4 w-4 opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+                    </a>
+                  </h4>
+
+                  <p className="mt-1 font-mono text-xs text-sage">{site.subtitle}</p>
+
+                  <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">
+                    {site.description}
+                  </p>
+
+                  <div className="mt-5 flex flex-wrap gap-1.5">
+                    {site.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-md bg-background px-2.5 py-0.5 font-mono text-[11px] text-muted ring-1 ring-line"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center gap-3 border-t border-line/80 pt-4">
+                    <a
+                      href={site.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1.5 rounded-xl bg-spruce px-4 py-2 text-xs font-semibold text-white transition hover:bg-spruce/90"
+                    >
+                      <Globe className="h-3.5 w-3.5" />
+                      <span>Visit Live Site</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+
+                    {site.codeUrl && (
+                      <a
+                        href={site.codeUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-white px-4 py-2 text-xs font-semibold text-foreground transition hover:border-spruce/40 hover:text-spruce"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>Source Code</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

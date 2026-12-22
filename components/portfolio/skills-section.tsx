@@ -13,7 +13,7 @@ export function SkillsSection() {
           eyebrow="Skills"
           title="Full-stack AI &"
           highlight="hardware tooling"
-          subtitle="Hover over any core skill tile to see current proficiency — inspired by the interactive matrix on mitchellsparrow.com."
+          subtitle="Hover over any core skill tile to see proficiency and focus domain across hardware, ML systems, and cloud infrastructure."
         />
 
         {/* Interactive hover-proficiency skill orbs */}
