@@ -1,3 +1,8 @@
+"use client";
+
+import { LUXURY_EASE } from "@/components/portfolio/luxury-motion";
+import { motion } from "framer-motion";
+
 type SectionHeadingProps = {
   eyebrow: string;
   title?: string;
@@ -12,25 +17,65 @@ export function SectionHeading({
   subtitle,
 }: SectionHeadingProps) {
   return (
-    <div className="mx-auto mb-12 max-w-3xl text-center md:mb-16">
-      <h2 className="font-mono text-sm font-medium uppercase tracking-[0.45em] text-faint sm:text-base">
-        {eyebrow}
-      </h2>
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }}
+      className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
+    >
+      <motion.div
+        variants={{
+          hidden: { opacity: 0, y: 18 },
+          visible: {
+            opacity: 1,
+            y: 0,
+            transition: { duration: 0.75, ease: LUXURY_EASE },
+          },
+        }}
+        className="glass-pill inline-flex items-center gap-2.5 rounded-full px-5 py-1.5"
+      >
+        <span className="h-1.5 w-1.5 rounded-full bg-[#0a0a0a]" />
+        <h2 className="font-mono text-[11px] font-semibold uppercase tracking-[0.38em] text-[#0a0a0a] sm:text-xs">
+          {eyebrow}
+        </h2>
+      </motion.div>
+
       {title && (
-        <p className="mt-4 text-2xl font-semibold tracking-tight text-foreground sm:text-3xl md:text-4xl">
-          {title}{" "}
-          {highlight && (
-            <span className="underline decoration-spruce/45 decoration-[3px] underline-offset-4">
-              {highlight}
-            </span>
-          )}
-        </p>
+        <div className="mt-6 overflow-hidden pb-1">
+          <motion.p
+            variants={{
+              hidden: { opacity: 0, y: "100%" },
+              visible: {
+                opacity: 1,
+                y: "0%",
+                transition: { duration: 0.9, delay: 0.08, ease: LUXURY_EASE },
+              },
+            }}
+            className="text-3xl font-semibold tracking-tight text-[#0a0a0a] sm:text-4xl md:text-5xl"
+          >
+            {title}{" "}
+            {highlight && (
+              <span className="font-light text-black/45">{highlight}</span>
+            )}
+          </motion.p>
+        </div>
       )}
+
       {subtitle && (
-        <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted sm:text-base">
+        <motion.p
+          variants={{
+            hidden: { opacity: 0, y: 20 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.85, delay: 0.16, ease: LUXURY_EASE },
+            },
+          }}
+          className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"
+        >
           {subtitle}
-        </p>
+        </motion.p>
       )}
-    </div>
+    </motion.div>
   );
 }
