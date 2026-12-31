@@ -40,14 +40,14 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative scroll-mt-24 pb-20 pt-28 sm:pt-32"
+      className="relative scroll-mt-24 pb-16 pt-16 sm:pt-20"
     >
       <div className="mx-auto max-w-5xl px-5 sm:px-8">
         <SectionHeading
           eyebrow="Contact"
           title="Let's build something together."
           highlight="Let's talk."
-          subtitle="Open to conversations on LLM systems, custom GPU compilers, Vision AI, research collaborations, and engineering roles."
+          subtitle="Open to conversations on LLM systems, custom GPU compilers, and Vision AI."
         />
 
         <SlideReveal distance={34}>
@@ -221,7 +221,7 @@ export function ContactSection() {
         </SlideReveal>
 
         {/* Borderless floating footer */}
-        <footer className="mt-20 flex flex-col items-center gap-5 pt-4 text-center">
+        <footer className="mt-12 flex flex-col items-center gap-5 pt-4 text-center">
           <a
             href="#hero"
             aria-label="Back to top"

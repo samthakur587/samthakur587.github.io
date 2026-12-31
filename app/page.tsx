@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/portfolio/hero-section";
 import { LuxuryScrollThread } from "@/components/portfolio/luxury-motion";
 import { Navbar } from "@/components/portfolio/navbar";
 import { OpenSourceSection } from "@/components/portfolio/open-source-section";
-import { PapersSection } from "@/components/portfolio/papers-section";
 import { ProjectsSection } from "@/components/portfolio/projects-section";
 import { ShaderProvider } from "@/components/portfolio/shader-backdrop";
 import { SkillsSection } from "@/components/portfolio/skills-section";
@@ -23,7 +22,6 @@ export default function Home() {
           <AboutSection />
           <ExperienceSection />
           <ProjectsSection />
-          <PapersSection />
           <WritingSection />
           <OpenSourceSection />
           <SkillsSection />

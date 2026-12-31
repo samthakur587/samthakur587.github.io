@@ -21,7 +21,7 @@ export function SectionHeading({
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
-      className="mx-auto mb-14 max-w-3xl text-center md:mb-20"
+      className="mx-auto mb-8 max-w-3xl text-center md:mb-10"
     >
       <motion.div
         variants={{
@@ -51,7 +51,7 @@ export function SectionHeading({
                 transition: { duration: 0.9, delay: 0.08, ease: LUXURY_EASE },
               },
             }}
-            className="text-3xl font-semibold tracking-tight text-[#0a0a0a] sm:text-4xl md:text-5xl"
+            className="text-2xl font-semibold tracking-tight text-[#0a0a0a] sm:text-3xl md:text-4xl"
           >
             {title}{" "}
             {highlight && (

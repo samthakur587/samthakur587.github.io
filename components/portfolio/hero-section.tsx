@@ -7,14 +7,9 @@ import { ArrowDown } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 const heroLinks = [
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
-  { label: "Web Design", href: "#web-design" },
-  { label: "Papers", href: "#papers" },
-  { label: "Medium Blog", href: "#writing" },
-  { label: "Open Source", href: "#open-source" },
-  { label: "Skills", href: "#skills" },
+  { label: "Blog", href: "#writing" },
+  { label: "Experience", href: "#experience" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -67,7 +62,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       id="hero"
-      className="relative flex min-h-[calc(100svh-4.5rem)] flex-col items-center justify-center overflow-hidden px-5 py-16 text-center"
+      className="relative flex flex-col items-center justify-center overflow-hidden px-5 pb-10 pt-12 text-center sm:pt-16"
     >
       <motion.div
         style={{ y: contentY, opacity: contentOpacity }}
@@ -78,7 +73,7 @@ export function HeroSection() {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 0.95, ease: LUXURY_EASE }}
         >
-          <div className="mx-auto h-32 w-32 rounded-full bg-white p-2 shadow-[0_24px_60px_-20px_rgba(10,10,14,0.16),0_4px_16px_-6px_rgba(10,10,14,0.06)] sm:h-36 sm:w-36">
+          <div className="mx-auto h-24 w-24 rounded-full bg-white p-1.5 shadow-[0_24px_60px_-20px_rgba(10,10,14,0.16),0_4px_16px_-6px_rgba(10,10,14,0.06)] sm:h-28 sm:w-28">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={profile.avatar}
@@ -92,7 +87,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.85, delay: 0.12, ease: LUXURY_EASE }}
-          className="glass-pill mt-8 inline-block rounded-full px-5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.34em] text-[#0a0a0a] sm:text-xs sm:tracking-[0.4em]"
+          className="glass-pill mt-6 inline-block rounded-full px-5 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-[0.34em] text-[#0a0a0a] sm:text-xs sm:tracking-[0.4em]"
         >
           {profile.shortRole}
         </motion.p>
@@ -102,7 +97,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: "100%" }}
             animate={{ opacity: 1, y: "0%" }}
             transition={{ duration: 0.95, delay: 0.2, ease: LUXURY_EASE }}
-            className="min-h-[1.25em] text-4xl font-semibold tracking-tight text-[#0a0a0a] sm:text-5xl lg:text-6xl"
+            className="min-h-[1.25em] text-3xl font-semibold tracking-tight text-[#0a0a0a] sm:text-4xl lg:text-5xl"
           >
             <span>{displayed}</span>
             <span
@@ -127,7 +122,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.9, delay: 0.4, ease: LUXURY_EASE }}
-          className="mt-9 flex flex-wrap items-center justify-center gap-2.5"
+          className="mt-7 flex flex-wrap items-center justify-center gap-2.5"
         >
           {heroLinks.map((item) => (
             <a key={item.href} href={item.href} className="hero-pill">
@@ -140,7 +135,7 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.95, delay: 0.5, ease: LUXURY_EASE }}
-          className="mx-auto mt-12 grid w-full max-w-2xl grid-cols-2 gap-3.5 sm:grid-cols-4"
+          className="mx-auto mt-8 grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4"
         >
           {profile.highlights.map((stat) => (
             <div
@@ -162,7 +157,7 @@ export function HeroSection() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.65, ease: LUXURY_EASE }}
-        className="relative z-10 mt-12 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.3em] text-faint transition duration-300 hover:text-[#0a0a0a]"
+        className="relative z-10 mt-8 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.3em] text-faint transition duration-300 hover:text-[#0a0a0a]"
       >
         <span>Explore</span>
         <ArrowDown className="h-3.5 w-3.5 animate-bounce text-[#0a0a0a]" />
