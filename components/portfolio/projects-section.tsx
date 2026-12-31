@@ -9,21 +9,16 @@ import { ArrowUpRight, BookOpen } from "lucide-react";
 export function ProjectsSection() {
   return (
     <section id="projects" className="relative scroll-mt-0">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div>
         <ScrollStack
           items={profile.projects}
           label="project"
           header={
-            <SectionHeading
-              eyebrow="Projects"
-              title="Four builds,"
-              highlight="scroll to browse"
-              subtitle="Keep scrolling and the next card rises into place."
-            />
+            <SectionHeading eyebrow="Projects" compact />
           }
           getKey={(project) => project.name}
           renderItem={(project) => (
-            <article className="flex h-full flex-col overflow-y-auto rounded-[32px] bg-white/92 p-6 shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem]">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">

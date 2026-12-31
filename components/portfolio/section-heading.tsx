@@ -8,6 +8,7 @@ type SectionHeadingProps = {
   title?: string;
   highlight?: string;
   subtitle?: string;
+  compact?: boolean;
 };
 
 export function SectionHeading({
@@ -15,13 +16,18 @@ export function SectionHeading({
   title,
   highlight,
   subtitle,
+  compact = false,
 }: SectionHeadingProps) {
   return (
     <motion.div
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, amount: 0.1 }}
-      className="mx-auto mb-5 max-w-3xl text-center md:mb-6"
+      className={
+        compact
+          ? "mx-auto max-w-3xl text-center"
+          : "mx-auto mb-5 max-w-3xl text-center md:mb-6"
+      }
     >
       <motion.div
         variants={{
@@ -41,7 +47,7 @@ export function SectionHeading({
       </motion.div>
 
       {title && (
-        <div className="mt-6 overflow-hidden pb-1">
+        <div className={compact ? "mt-2 overflow-hidden" : "mt-6 overflow-hidden pb-1"}>
           <motion.p
             variants={{
               hidden: { opacity: 0, y: "100%" },
@@ -51,7 +57,11 @@ export function SectionHeading({
                 transition: { duration: 0.9, delay: 0.08, ease: LUXURY_EASE },
               },
             }}
-            className="text-2xl font-semibold tracking-tight text-[#0a0a0a] sm:text-3xl"
+            className={
+              compact
+                ? "text-lg font-semibold tracking-tight text-[#0a0a0a] sm:text-2xl"
+                : "text-2xl font-semibold tracking-tight text-[#0a0a0a] sm:text-3xl"
+            }
           >
             {title}{" "}
             {highlight && (
@@ -71,7 +81,11 @@ export function SectionHeading({
               transition: { duration: 0.85, delay: 0.16, ease: LUXURY_EASE },
             },
           }}
-          className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"
+          className={
+            compact
+              ? "mx-auto mt-1 hidden max-w-2xl text-sm leading-relaxed text-muted sm:block"
+              : "mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted sm:text-base"
+          }
         >
           {subtitle}
         </motion.p>

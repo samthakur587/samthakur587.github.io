@@ -9,21 +9,16 @@ import { ArrowUpRight } from "lucide-react";
 export function WritingSection() {
   return (
     <section id="writing" className="relative scroll-mt-0">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div>
         <ScrollStack
           items={profile.articles}
           label="post"
           header={
-            <SectionHeading
-              eyebrow="Medium"
-              title="Three recent"
-              highlight="posts"
-              subtitle="Keep scrolling and the next note rises into place."
-            />
+            <SectionHeading eyebrow="Medium" compact />
           }
           getKey={(article) => article.url}
           renderItem={(article) => (
-            <article className="flex h-full flex-col overflow-y-auto rounded-[32px] bg-white/92 p-6 shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem]">
               <div className="flex items-center justify-between gap-3">
                 <span className="rounded-full bg-black/[0.055] px-3 py-1 font-mono text-[11px] font-medium text-[#0a0a0a]">
                   {article.series}
@@ -71,7 +66,7 @@ export function WritingSection() {
           )}
         />
 
-        <div className="pb-8 pt-2 text-center">
+        <div className="mx-auto max-w-6xl px-5 pb-8 pt-2 text-center sm:px-8">
           <a
             href={profile.contact.medium}
             target="_blank"

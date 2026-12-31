@@ -8,21 +8,16 @@ import { ArrowUpRight } from "lucide-react";
 export function ExperienceSection() {
   return (
     <section id="experience" className="relative scroll-mt-0">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div>
         <ScrollStack
           items={profile.experience}
           label="role"
           header={
-            <SectionHeading
-              eyebrow="Experience"
-              title="Roles,"
-              highlight="one at a time"
-              subtitle="Keep scrolling and the next role rises into place."
-            />
+            <SectionHeading eyebrow="Experience" compact />
           }
           getKey={(job) => `${job.company}-${job.role}`}
           renderItem={(job) => (
-            <article className="flex h-full flex-col overflow-y-auto rounded-[32px] bg-white/92 p-6 shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem]">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0a0a0a] font-mono text-xs font-bold text-white">
                   {job.shortName}
