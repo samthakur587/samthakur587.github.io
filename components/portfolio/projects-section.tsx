@@ -1,28 +1,29 @@
 "use client";
 
 import { GitHubIcon } from "@/components/icons";
+import { ScrollStack } from "@/components/portfolio/scroll-stack";
 import { SectionHeading } from "@/components/portfolio/section-heading";
-import { SwipeStack } from "@/components/portfolio/swipe-stack";
 import { profile } from "@/data/profile";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 
 export function ProjectsSection() {
   return (
-    <section id="projects" className="relative scroll-mt-24 py-16 sm:py-20">
+    <section id="projects" className="relative scroll-mt-0">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Projects"
-          title="Four builds,"
-          highlight="swipe to browse"
-          subtitle="Swipe left or right to move through the stack."
-        />
-
-        <SwipeStack
+        <ScrollStack
           items={profile.projects}
           label="project"
+          header={
+            <SectionHeading
+              eyebrow="Projects"
+              title="Four builds,"
+              highlight="scroll to browse"
+              subtitle="Keep scrolling and the next card rises into place."
+            />
+          }
           getKey={(project) => project.name}
           renderItem={(project) => (
-            <article className="glass-panel flex min-h-[320px] flex-col rounded-[32px] p-6 sm:min-h-[340px] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto rounded-[32px] bg-white/92 p-6 shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:p-8">
               <div className="flex items-start justify-between gap-3">
                 <div>
                   <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-faint">

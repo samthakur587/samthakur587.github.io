@@ -1,27 +1,28 @@
 "use client";
 
+import { ScrollStack } from "@/components/portfolio/scroll-stack";
 import { SectionHeading } from "@/components/portfolio/section-heading";
-import { SwipeStack } from "@/components/portfolio/swipe-stack";
 import { profile } from "@/data/profile";
 import { ArrowUpRight } from "lucide-react";
 
 export function ExperienceSection() {
   return (
-    <section id="experience" className="relative scroll-mt-24 py-16 sm:py-20">
+    <section id="experience" className="relative scroll-mt-0">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Experience"
-          title="Roles,"
-          highlight="one at a time"
-          subtitle="Swipe left or right to see the next role."
-        />
-
-        <SwipeStack
+        <ScrollStack
           items={profile.experience}
           label="role"
+          header={
+            <SectionHeading
+              eyebrow="Experience"
+              title="Roles,"
+              highlight="one at a time"
+              subtitle="Keep scrolling and the next role rises into place."
+            />
+          }
           getKey={(job) => `${job.company}-${job.role}`}
           renderItem={(job) => (
-            <article className="glass-panel flex min-h-[280px] flex-col rounded-[32px] p-6 sm:min-h-[300px] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto rounded-[32px] bg-white/92 p-6 shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:p-8">
               <div className="flex items-start gap-4">
                 <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0a0a0a] font-mono text-xs font-bold text-white">
                   {job.shortName}

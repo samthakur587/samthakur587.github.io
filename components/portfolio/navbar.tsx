@@ -172,7 +172,21 @@ export function Navbar() {
                 <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setOpen(false)}
+                  onClick={(event) => {
+                    event.preventDefault();
+                    setOpen(false);
+                    const id = item.href.slice(1);
+                    const jump = () => {
+                      const target = document.getElementById(id);
+                      if (!target) return;
+                      const top =
+                        window.scrollY + target.getBoundingClientRect().top;
+                      window.scrollTo({ top, behavior: "instant" });
+                      window.history.replaceState(null, "", item.href);
+                    };
+                    window.setTimeout(jump, 80);
+                    window.setTimeout(jump, 480);
+                  }}
                   className="glass-pill rounded-full px-4 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-[#0a0a0a]"
                 >
                   {item.label}
