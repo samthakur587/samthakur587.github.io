@@ -91,6 +91,28 @@ body {
   animation: cursor-blink 1.05s step-end infinite;
 }
 
+@keyframes live-boundary {
+  0% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-live-boundary {
+  animation: live-boundary 1.6s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-live-boundary {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .animate-ring {
   animation: slow-breath 8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
@@ -230,12 +252,6 @@ body {
   box-shadow:
     0 22px 44px -14px rgba(10, 10, 14, 0.44),
     0 6px 16px -6px rgba(10, 10, 14, 0.24);
-}
-
-.swipe-card a,
-.swipe-card img {
-  -webkit-user-drag: none;
-  user-select: none;
 }
 
 .contact-input {

@@ -1,28 +1,24 @@
 "use client";
 
 import { MediumIcon } from "@/components/icons";
+import { ScrollStack } from "@/components/portfolio/scroll-stack";
 import { SectionHeading } from "@/components/portfolio/section-heading";
-import { SwipeStack } from "@/components/portfolio/swipe-stack";
 import { profile } from "@/data/profile";
 import { ArrowUpRight } from "lucide-react";
 
 export function WritingSection() {
   return (
-    <section id="writing" className="relative scroll-mt-24 py-16 sm:py-20">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <SectionHeading
-          eyebrow="Medium"
-          title="Three recent"
-          highlight="posts"
-          subtitle="Swipe left or right for the next note."
-        />
-
-        <SwipeStack
+    <section id="writing" className="relative scroll-mt-0">
+      <div>
+        <ScrollStack
           items={profile.articles}
           label="post"
+          header={
+            <SectionHeading eyebrow="Medium" compact />
+          }
           getKey={(article) => article.url}
           renderItem={(article) => (
-            <article className="glass-panel flex min-h-[280px] flex-col rounded-[32px] p-6 sm:min-h-[300px] sm:p-8">
+            <article className="flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem]">
               <div className="flex items-center justify-between gap-3">
                 <span className="rounded-full bg-black/[0.055] px-3 py-1 font-mono text-[11px] font-medium text-[#0a0a0a]">
                   {article.series}
@@ -70,7 +66,7 @@ export function WritingSection() {
           )}
         />
 
-        <div className="mt-8 text-center">
+        <div className="mx-auto max-w-6xl px-5 pb-8 pt-2 text-center sm:px-8">
           <a
             href={profile.contact.medium}
             target="_blank"
