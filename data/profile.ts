@@ -19,11 +19,11 @@ export const profile = {
   avatar: "/avatar.png",
   resume: "/samunder_singh.pdf",
   headline:
-    "Building LLMs for the edge, Vision AI, and the compiler & runtime software stack behind custom GPU hardware.",
+    "Edge LLMs, Vision AI, and the compiler stack behind custom GPU hardware.",
   summary:
-    "I'm an AI/ML Design Engineer working at the intersection of LLMs, distributed systems, GPU computing, and AI infrastructure. Currently at C-DAC Bengaluru, I build 1B–7B small language models with a focus on distributed training, inference optimization, quantization, and deployment. I also work on the software stack for custom GPU hardware — OpenCL kernels, RISC-V, POCL, compiler/runtime development — and enabling PyTorch-like AI workloads on custom accelerators.",
+    "Design Engineer at C-DAC Bengaluru. I build 1B–7B language models and the OpenCL, RISC-V, and POCL software stack that runs them on custom GPU hardware.",
   extra:
-    "Previously at Lincode I built and deployed production ML/CV systems using PyTorch, YOLO, DETR, CLIP, TensorRT, torch.compile, and distributed training. I'm passionate about LLM systems, GPU programming, compilers, AI accelerators, and hardware–software co-design, and actively contribute to open source including Unify Ivy, Keras, and CrossGL.",
+    "Previously at Lincode I shipped production vision systems with PyTorch, YOLO, DETR, CLIP, and TensorRT. I also contribute to open source, including Unify Ivy and Keras.",
   highlights: [
     { value: "89+", label: "GitHub Repositories" },
     { value: "80+", label: "PRs Merged in Unify Ivy" },
@@ -45,9 +45,8 @@ export const profile = {
       dates: "Jul 2026 – Present",
       stack: ["PyTorch", "C++", "OpenCL", "RISC-V", "POCL", "Quantization", "SLMs"],
       bullets: [
-        "SLM Training & Inference: Building end-to-end infrastructure for distributed SLM training and inference, covering training pipelines, inference optimization, and quantization for in-house 1B–7B parameter models.",
-        "Custom GPU Accelerator Stack: Developing the software stack for a custom GPU accelerator at the compiler/runtime level using OpenCL kernels, a RISC-V POC, and POCL to run efficient AI/LLM workloads.",
-        "Frameworks & LLM Inference: Enabling PyTorch-like AI frameworks and LLM inference on custom hardware, bridging low-level kernels and compilers with high-level AI workloads.",
+        "Building distributed training, inference, and quantization for in-house 1B–7B models.",
+        "Writing the compiler and runtime stack for a custom GPU with OpenCL, RISC-V, and POCL.",
       ],
     },
     {
@@ -59,10 +58,8 @@ export const profile = {
       dates: "Sep 2024 – Jul 2026",
       stack: ["PyTorch DDP", "YOLOv8", "DETR", "CLIP", "TensorRT", "MCP", "Django"],
       bullets: [
-        "Synthetic Data Pipeline: Built and shipped a structured defect library pipeline covering defect generation, augmentation, and dataset versioning to solve rare-class imbalance in industrial inspection.",
-        "Distributed Training & Cloud Storage: Scaled training across multi-GPU, multi-host clusters using PyTorch DDP and integrated multi-bucket cloud storage (AWS S3, DigitalOcean Spaces, Storj).",
-        "Defect Detection & Inference: Trained and deployed YOLOv8, DETR, CLIP, segmentation, and PaddleOCR pipelines; optimized serving with torch.compile and TensorRT for edge and cloud.",
-        "MCP Server & Explainability: Built an MCP server and custom AI tools for LLM-driven workflow automation; applied K-Means, DBSCAN, Grad-CAM, and SHAP for defect discovery and explanations.",
+        "Shipped defect detection with YOLOv8, DETR, CLIP, and TensorRT.",
+        "Scaled multi-GPU training with PyTorch DDP and cloud storage.",
       ],
     },
     {
@@ -74,9 +71,8 @@ export const profile = {
       dates: "May 2024 – Sep 2024",
       stack: ["YOLO", "DETR", "PaddleOCR", "Django", "OpenCV"],
       bullets: [
-        "Developed and integrated object detection models (YOLO, DETR) into production inspection pipelines, improving real-time defect detection accuracy.",
-        "Built image augmentation pipelines to improve model generalization across diverse manufacturing lines.",
-        "Contributed to the Django-MongoDB backend — API performance improvements, bug fixes, and production deployment of segmentation and PaddleOCR pipelines.",
+        "Integrated YOLO and DETR into production inspection pipelines.",
+        "Built augmentation pipelines and shipped segmentation and OCR services.",
       ],
     },
     {
@@ -88,9 +84,8 @@ export const profile = {
       dates: "Feb 2024 – May 2024",
       stack: ["PyTorch", "JAX", "TensorFlow", "PaddlePaddle", "XLA / SHLO"],
       bullets: [
-        "Merged 80+ PRs across JAX, PyTorch, TensorFlow, and PaddlePaddle backends — implementing activation/statistical functions, fixing critical test suites, and reviewing PRs.",
-        "Worked on deep transpiler and compiler internals, complex dtypes across backends, and SHLO/XLA improvements.",
-        "Built an LLM comparison & ranking playground with a live global leaderboard allowing side-by-side prompting and voting.",
+        "Merged 80+ PRs across JAX, PyTorch, TensorFlow, and PaddlePaddle.",
+        "Worked on transpiler internals, dtypes, and SHLO/XLA.",
       ],
     },
   ],
@@ -107,7 +102,7 @@ export const profile = {
       featured: true,
       year: "2026",
       description:
-        "Lightweight, zero-bloat C++17 LLM inference engine built from scratch to run across mobile CPU, GPU, and NPU targets (-fno-exceptions, -fno-rtti, plain C ABI, custom .llmpk model packaging, and Android 16 KB page-aligned builds).",
+        "C++17 LLM inference engine for mobile CPU, GPU, and NPU, with a plain C API and Android builds.",
     },
     {
       name: "Tvarant (torch_tvarant)",
@@ -121,7 +116,7 @@ export const profile = {
       featured: true,
       year: "2026",
       description:
-        "Open-source out-of-tree PyTorch device backend for the Tvarant RISC-V SIMT GPGPU (Xilinx Alveo U55C). Develop on a CPU simulator, deploy via OpenCL → POCL → libtvarant, with a JIT graph compiler for LLM inference fusion.",
+        "Out-of-tree PyTorch backend for a RISC-V GPGPU, from CPU simulator to OpenCL, POCL, and JIT fusion.",
     },
     {
       name: "SLX",
@@ -135,7 +130,7 @@ export const profile = {
       featured: true,
       year: "2025",
       description:
-        "High-performance deep learning framework on top of PyTorch supporting custom shader-based CUDA kernels compiled through Slang for tighter kernel–operator integration and low-level GPU optimization.",
+        "PyTorch framework that compiles custom CUDA kernels through Slang for tighter GPU operator control.",
     },
     {
       name: "Distributed GPU Training & Qwen3.5-9B",
@@ -149,49 +144,7 @@ export const profile = {
       featured: true,
       year: "2026",
       description:
-        "Multi-node GPU training stack spanning RTX 2060 and AMD MI300X clusters with torchrun, NCCL/RCCL, k3s orchestration, and DeepSpeed ZeRO; fine-tuned Qwen3.5-9B with LoRA via Unsloth and HuggingFace TRL.",
-    },
-    {
-      name: "CrossGL Translator",
-      subtitle: "Universal Bidirectional Shader IR",
-      url: "https://github.com/samthakur587/CrossGL-Translator_sam",
-      docsUrl: "",
-      tags: ["Python", "Compiler IR", "Vulkan", "Metal", "DirectX", "OpenGL"],
-      category: "GPU & Compilers",
-      language: "Python",
-      stars: 0,
-      featured: false,
-      year: "2025",
-      description:
-        "Universal shader intermediate representation enabling bidirectional translation between CrossGL and native GPU shader languages across Metal, DirectX, Vulkan, and OpenGL.",
-    },
-    {
-      name: "YOLO LangChain Agent",
-      subtitle: "Natural-Language Vision Model Ops",
-      url: "https://github.com/samthakur587/yolo_agent",
-      docsUrl: "",
-      tags: ["YOLOv8", "LangChain", "OpenAI", "Python", "Agents"],
-      category: "LLM & Vision",
-      language: "Python",
-      stars: 1,
-      featured: false,
-      year: "2026",
-      description:
-        "Agentic workflow integrating Ultralytics YOLO with LangChain and OpenAI so engineers can train, validate, export, and deploy object detection models through natural language.",
-    },
-    {
-      name: "Shruti-Drishti",
-      subtitle: "Fifth Elephant Hackathon Award Winner",
-      url: "https://github.com/samthakur587/shruti-drishti",
-      docsUrl: "",
-      tags: ["MediaPipe", "TensorFlow", "CNN / LSTM", "Flask", "Python"],
-      category: "LLM & Vision",
-      language: "Python",
-      stars: 0,
-      featured: false,
-      year: "2024",
-      description:
-        "Real-time Indian Sign Language recognition translating continuous hand and pose landmarks into text/speech at 90%+ accuracy with MediaPipe, CNN, and LSTM.",
+        "Multi-node training with DeepSpeed ZeRO, plus LoRA fine-tuning of Qwen3.5-9B.",
     },
   ],
   webDesigns: [
@@ -311,35 +264,14 @@ export const profile = {
         "Every time a new GPU or accelerator shows up, who rewrites the compiler stack? A deep dive into progressive lowering from PyTorch & Triton to open GPUs.",
     },
     {
-      title: "SAM 3: The Next Evolution in Promptable Segmentation — Complete Guide",
+      title: "SAM 3: The Next Evolution in Promptable Segmentation",
       url: "https://medium.com/@samthakur/sam-3-the-next-evolution-in-promptable-segmentation-complete-guide-66f9f023f95f",
       source: "Medium",
       date: "Dec 31, 2025",
       series: "Technical Guide",
       tags: ["SAM 3", "Segmentation", "Computer Vision"],
       excerpt:
-        "Architecture walkthrough and practical guide to Meta AI's SAM 3 and Promptable Concept Segmentation across images and videos.",
-    },
-    {
-      title: "The 5 Counter-Intuitive Ideas That Gave AI Its Vision",
-      url: "https://medium.com/@samthakur/the-5-counter-intuitive-ideas-that-gave-ai-its-vision-2bd0f99887a4",
-      source: "Medium",
-      date: "Dec 19, 2025",
-      series: "Deep Dive",
-      tags: ["Vision Transformers", "Deep Learning", "AI"],
-      excerpt:
-        "From The Bitter Lesson to reading image patches like sentences — the five surprising mental models behind modern computer vision.",
-    },
-    {
-      title:
-        "Building a Conversational Document Retrieval System with FastAPI and GPT-3.5 Turbo",
-      url: "https://medium.com/@samthakur/building-a-conversational-document-retrieval-system-with-fastapi-and-gpt-3-5-turbo-cd02228af85e",
-      source: "Medium",
-      date: "Feb 3, 2024",
-      series: "Engineering Tutorial",
-      tags: ["FastAPI", "RAG", "LangChain", "LLM"],
-      excerpt:
-        "Step-by-step engineering guide to building a production REST API for PDF ingestion, vector retrieval, and conversational Q&A.",
+        "A practical guide to Meta AI's SAM 3 and promptable concept segmentation across images and video.",
     },
   ],
   openSource: [

@@ -232,6 +232,12 @@ body {
     0 6px 16px -6px rgba(10, 10, 14, 0.24);
 }
 
+.swipe-card a,
+.swipe-card img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+
 .contact-input {
   width: 100%;
   border-radius: 1.25rem;
