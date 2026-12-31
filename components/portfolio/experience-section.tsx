@@ -22,29 +22,33 @@ export function ExperienceSection() {
           renderItem={(job) => {
             const current = isCurrentRole(job.dates);
             return (
-              <article
-                className={`flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem] ${
-                  current ? "bg-[#f4f4f2]" : ""
-                }`}
-              >
+              <article className="flex h-full flex-col overflow-y-auto px-5 pb-32 pt-[7.4rem] sm:px-10 sm:pb-32 sm:pt-[7.8rem]">
                 {current ? (
-                  <p className="mb-4 inline-flex w-fit items-center gap-2 rounded-full bg-[#0a0a0a] px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white">
+                  <p className="mb-5 inline-flex w-fit items-center gap-2 rounded-full bg-emerald-600 px-3 py-1 font-mono text-[11px] uppercase tracking-[0.14em] text-white">
                     <span className="relative flex h-2 w-2" aria-hidden="true">
-                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60 motion-reduce:animate-none" />
+                      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-70 motion-reduce:animate-none" />
                       <span className="relative inline-flex h-2 w-2 rounded-full bg-white" />
                     </span>
                     Current role
                   </p>
                 ) : null}
                 <div className="flex items-start gap-4">
-                  <div
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full font-mono text-xs font-bold ${
-                      current
-                        ? "bg-[#0a0a0a] text-white ring-2 ring-[#0a0a0a]/20 ring-offset-2 ring-offset-[#f4f4f2]"
-                        : "bg-[#0a0a0a] text-white"
-                    }`}
-                  >
-                    {job.shortName}
+                  <div className="relative h-11 w-11 shrink-0">
+                    {current ? (
+                      <>
+                        <span
+                          aria-hidden="true"
+                          className="absolute -inset-[3px] rounded-full border-2 border-emerald-500"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="absolute -inset-[3px] rounded-full border-2 border-emerald-400 animate-live-boundary"
+                        />
+                      </>
+                    ) : null}
+                    <div className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#0a0a0a] font-mono text-xs font-bold text-white">
+                      {job.shortName}
+                    </div>
                   </div>
                   <div className="min-w-0">
                     <h3 className="text-xl font-semibold text-[#0a0a0a]">{job.role}</h3>
