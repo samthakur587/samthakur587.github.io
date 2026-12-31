@@ -22,6 +22,7 @@ type ScrollStackProps<T> = {
   renderItem: (item: T, index: number) => ReactNode;
   label: string;
   header?: ReactNode;
+  highlighted?: (item: T, index: number) => boolean;
 };
 
 export function ScrollStack<T>({
@@ -30,6 +31,7 @@ export function ScrollStack<T>({
   renderItem,
   label,
   header,
+  highlighted,
 }: ScrollStackProps<T>) {
   const trackRef = useRef<HTMLDivElement | null>(null);
   const [active, setActive] = useState(0);
@@ -101,6 +103,7 @@ export function ScrollStack<T>({
               total={items.length}
               progress={progress}
               active={active === index}
+              highlighted={highlighted?.(item, index) ?? false}
             >
               {renderItem(item, index)}
             </StackCard>
@@ -128,7 +131,11 @@ export function ScrollStack<T>({
                   aria-current={itemIndex === active}
                   onClick={() => scrollToIndex(itemIndex)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    itemIndex === active ? "w-7 bg-[#0a0a0a]" : "w-2 bg-black/15"
+                    itemIndex === active
+                      ? "w-7 bg-[#0a0a0a]"
+                      : highlighted?.(item, itemIndex)
+                        ? "w-2 bg-[#0a0a0a] ring-2 ring-[#0a0a0a]/25 ring-offset-1 ring-offset-white"
+                        : "w-2 bg-black/15"
                   }`}
                 />
               ))}
@@ -257,12 +264,14 @@ function StackCard({
   total,
   progress,
   active,
+  highlighted,
   children,
 }: {
   index: number;
   total: number;
   progress: MotionValue<number>;
   active: boolean;
+  highlighted: boolean;
   children: ReactNode;
 }) {
   const y = useTransform(progress, (value) => {
@@ -291,7 +300,11 @@ function StackCard({
     <motion.div
       style={{ y, scale, opacity, zIndex, visibility, pointerEvents: interactive }}
       aria-hidden={!active}
-      className="absolute inset-x-0 top-0 bottom-0 origin-bottom overflow-hidden rounded-[24px] border border-black/[0.06] bg-white shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)] sm:rounded-[28px]"
+      className={`absolute inset-x-0 top-0 bottom-0 origin-bottom overflow-hidden rounded-[24px] bg-white sm:rounded-[28px] ${
+        highlighted
+          ? "border-2 border-[#0a0a0a] shadow-[0_22px_58px_-22px_rgba(10,10,14,0.32)]"
+          : "border border-black/[0.06] shadow-[0_22px_58px_-26px_rgba(10,10,14,0.16)]"
+      }`}
     >
       <motion.div style={{ opacity: contentOpacity }} className="h-full">
         {children}
